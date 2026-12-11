@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The group $G$ is finite and its centre is trivial, meaning $Z(G)=\\{1\\}$. There are no other restrictions on $G$.",
+      "id": "finite-centre-free-domain",
+      "lean_fragment": "∃ (G : Type) (_ : Group G) (_ : Fintype G),\n      Subgroup.center G = ⊥",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in G$, write $x^G=\\{gxg^{-1}:g\\in G\\}$ for its conjugacy class, and define\n$$\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}.$$",
+      "id": "class-size-lcm",
+      "lean_fragment": "(Finset.univ : Finset G).lcm\n            (fun x : G => Nat.card (conjugatesOf x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "How large can the ratio $\\frac{|G|}{\\operatorname{lc}(G)}$ be? Determine all its possible values.",
+      "id": "exact-quotient",
+      "lean_fragment": "(Nat.card G : ℚ) /\n          ((Finset.univ : Finset G).lcm\n            (fun x : G => Nat.card (conjugatesOf x)) : ℚ) = r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The answer established in the revisiting paper is that the set of possible values is exactly $\\mathbb{Z}_{>0}$. Prove that for every rational number $r$, there exists a finite group $G$ with $Z(G)=\\{1\\}$ and $\\frac{|G|}{\\operatorname{lc}(G)}=r$ if and only if $r$ is a positive integer.",
+      "id": "realization",
+      "lean_fragment": "∀ r : ℚ,\n    (∃ (G : Type) (_ : Group G) (_ : Fintype G),\n      Subgroup.center G = ⊥ ∧\n        (Nat.card G : ℚ) /\n          ((Finset.univ : Finset G).lcm\n            (fun x : G => Nat.card (conjugatesOf x)) : ℚ) = r) ↔\n      ∃ n : ℕ, 0 < n ∧ r = (n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every rational number $r$, there exists a finite group $G$ with $Z(G)=\\{1\\}$ and $\\frac{|G|}{\\operatorname{lc}(G)}=r$ if and only if $r$ is a positive integer.",
+      "id": "exclusion",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧ r = (n : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01cb327f0bc6537345c11166fc024b6af094dacf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition characterizes the exact range of this ratio. Every positive integer occurs for some centre-free finite group, and every ratio from such a group is a positive integer.",
+      "credit": "Alan R. Camina and Rachel D. Camina posed Question Four dot Three in their 2012 paper. Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders gave the full range in Section Two of Groups of full index revisited in 2026.",
+      "motivation": "Full index means that the order equals the least common multiple of the conjugacy class sizes. Camina and Camina asked how large the ratio could become when the group has trivial centre.",
+      "statement": "Let $G$ range over finite groups with trivial centre. For $x\\in G$, write $x^G=\\{gxg^{-1}:g\\in G\\}$ for its conjugacy class, and define\n$$\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}.$$\nHow large can the ratio $\\frac{|G|}{\\operatorname{lc}(G)}$ be? Determine all its possible values.\n\nThe answer established in the revisiting paper is that the set of possible values is exactly $\\mathbb{Z}_{>0}$. Prove that for every rational number $r$, there exists a finite group $G$ with $Z(G)=\\{1\\}$ and $\\frac{|G|}{\\operatorname{lc}(G)}=r$ if and only if $r$ is a positive integer.",
+      "title": "Camina and Camina’s question on the ratio of group order to the least common multiple of conjugacy class sizes in centre-free finite groups"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画精确比值的完整范围。每个正整数都能由某个中心平凡的有限群实现，且这样的有限群只能给出正整数比值。",
+      "credit": "Alan R. Camina 与 Rachel D. Camina 在 2012 年论文中提出问题四点三。两人与 Mark L. Lewis、Iris Gilabert 和 Jack Saunders 在 2026 年论文 Groups of full index revisited 第二节给出了完整范围。",
+      "motivation": "有限群的阶等于其共轭类大小的最小公倍数时，该群称为满指标群。卡米纳与卡米纳问的是，在中心平凡的条件下，群阶与这个最小公倍数之比可以有多大。",
+      "statement": "令 $G$ 遍历中心平凡的所有有限群。对于 $x\\in G$，以 $x^G=\\{gxg^{-1}:g\\in G\\}$ 表示其共轭类，并定义\n$$\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}.$$\n比值 $\\frac{|G|}{\\operatorname{lc}(G)}$ 能有多大？确定它的全部可能取值。\n\n后续论文证明其取值集合恰为 $\\mathbb{Z}_{>0}$。证明对于每个有理数 $r$，存在有限群 $G$ 满足 $Z(G)=\\{1\\}$ 且 $\\frac{|G|}{\\operatorname{lc}(G)}=r$，当且仅当 $r$ 是正整数。",
+      "title": "Camina 与 Camina 关于中心平凡有限群的群阶与共轭类大小最小公倍数之比的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072706-80E1-CaminaCentreFreeGroupClassSizeLeastCommonMultipleRatios",
+  "review_scope": {
+    "boundary_cases": "The trivial group meets the centre condition and realizes one. Each conjugacy class is nonempty and divides the finite order in size, so the denominator is positive and divides the order.",
+    "correspondence": {
+      "conclusion": "A rational occurs as the exact quotient precisely when it is a positive integer. The right to left implication realizes every positive integer. The left to right implication excludes other rationals.",
+      "correspondence": "The Lean statement quantifies over rational ratios and casts both the order and the class-size least common multiple into the rationals before division. The right-hand side describes positive integers as casts of positive natural numbers.",
+      "definitions": "Page one defines the least common multiple of the set of conjugacy class sizes. Lean takes the cardinality of each conjugacy class by ranging over all group elements. Repetition leaves a least common multiple unchanged.",
+      "hypotheses": "The source restricts to finite groups with trivial centre. A group structure on a finite carrier and equality of its centre to the bottom subgroup express these hypotheses.",
+      "reviewer": "site-review-ff_EirtLnjpB1DVPHZi4nynv6zAw6KTxT-XAMl1F7dI",
+      "scope": "This is the separately numbered historical range question. The two questions about odd order and supersolubility have their own domains. The almost simple conjecture poses a distinct dichotomy.",
+      "source_statement": "Question Four dot Three of the 2012 paper is quoted as question c on page two of Groups of full index revisited. It asks how large the ratio of group order to the least common multiple of conjugacy class sizes can be for a group with trivial centre."
+    },
+    "dependencies": "The frozen statement imports Mathlib. The source provides the class index identity on page one and the prime and direct-product constructions in Section Two.",
+    "domains": "Every rational is a candidate value. Each witness is a finite group with centre equal to the identity subgroup. Finite groups admit equivalent carriers in the small universe.",
+    "nonvacuity": "The trivial group is an admissible witness. The examples on pages three and four supply prime ratios, and the direct-product argument realizes the positive integer ratios greater than one.",
+    "preparer": "site-publication-01cb327f0bc6537345c11166fc024b6af094dacf",
+    "reviewer": "site-review-ff_EirtLnjpB1DVPHZi4nynv6zAw6KTxT-XAMl1F7dI",
+    "source_sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6",
+    "target_digest": "44421c0113f21f34faf351e20cbf19ef9a199b6f019531e1a413e3c14d508487"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alan R. Camina",
+      "Rachel D. Camina"
+    ],
+    "locator": "Question Four dot Three of the 2012 paper, quoted in Section One, page two, Question c of Groups of full index revisited. The notation is defined on page one.",
+    "path": "README.md",
+    "prior_credit": "Alan R. Camina and Rachel D. Camina posed the question in their 2012 work. Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders established the complete answer in their 2026 paper, Section Two, pages three and four, using prime-ratio examples and direct products.",
+    "revision": "01cb327f0bc6537345c11166fc024b6af094dacf",
+    "sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6"
+  },
+  "source_digest": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6",
+  "sources": {
+    "README.md": {
+      "sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ r : ℚ,\n    (∃ (G : Type) (_ : Group G) (_ : Fintype G),\n      Subgroup.center G = ⊥ ∧\n        (Nat.card G : ℚ) /\n          ((Finset.univ : Finset G).lcm\n            (fun x : G => Nat.card (conjugatesOf x)) : ℚ) = r) ↔\n      ∃ n : ℕ, 0 < n ∧ r = (n : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "44421c0113f21f34faf351e20cbf19ef9a199b6f019531e1a413e3c14d508487"
+  },
+  "target_id": "proposition"
+}
