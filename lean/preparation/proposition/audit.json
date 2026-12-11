@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-element group satisfies the centre condition and is finite, so it remains in the domain.",
+      "clause": "finite-centre-free-domain",
+      "conclusion": "A witness must satisfy the centre condition and have exact quotient equal to the specified rational.",
+      "definitions": "The bottom subgroup consists of the identity alone. Requiring the centre to equal it expresses triviality of the centre.",
+      "dependencies": "The statement uses the Mathlib group and finite carrier structures and the subgroup centre.",
+      "hypotheses": "The group structure, finite carrier and trivial centre are all required. These are the full set of group hypotheses.",
+      "nonvacuity": "The trivial group supplies a witness, and page four also gives an admissible group of order seventy-two.",
+      "quantifiers": "For every rational candidate the existential side ranges over finite group carriers. A finite group admits an isomorphic representative in the small universe.",
+      "scope_and_credit": "This is the domain of question c. The earlier questions about odd order and supersolubility have distinct original numbers and hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each class contains the element that represents it. The identity contributes a class of size one and the least common multiple is positive.",
+      "clause": "class-size-lcm",
+      "conclusion": "The denominator is the least common multiple of the sizes of all conjugacy classes.",
+      "definitions": "The conjugates of an element are its conjugacy class. Repeating a class size in the enumeration leaves the least common multiple unchanged.",
+      "dependencies": "Mathlib supplies conjugatesOf, cardinality, the universal finite set and the finite-set least common multiple.",
+      "hypotheses": "A group law defines conjugation. Finiteness gives finite class cardinalities and a finite list of values for the least common multiple.",
+      "nonvacuity": "The one-element group already gives a nonempty enumeration and its class has size one.",
+      "quantifiers": "For each witness carrier the universal finite set enumerates every element and hence represents every conjugacy class.",
+      "scope_and_credit": "This is the statistic on page one of Groups of full index revisited, used in Question Four dot Three as quoted on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator never vanishes, so the division convention at zero is immaterial. Quotient one is the full-index case.",
+      "clause": "exact-quotient",
+      "conclusion": "The equality tests the exact rational quotient of the order divided by the least common multiple and preserves the order of numerator and denominator.",
+      "definitions": "The group order is the carrier cardinality. Order and least common multiple are each cast to the rationals before division.",
+      "dependencies": "Mathlib supplies cardinality and rational division. The class-size formula in the paper uses the index of the centralizer.",
+      "hypotheses": "The numerator and denominator are positive. The class index identity on page one makes each class size a divisor of the order.",
+      "nonvacuity": "Page four gives order seventy-two and least common multiple thirty-six, so the quotient can differ from one.",
+      "quantifiers": "The enclosing universal quantifier ranges over rationals. The quotient equality inside the existential is tested against that rational.",
+      "scope_and_credit": "Question c on page two uses the same order-over-least-common-multiple quotient for finite groups with trivial centre.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial group realizes one. Page four gives the prime case two and uses Example Two dot One, part a, for odd primes.",
+      "clause": "realization",
+      "conclusion": "Every positive integer is realized, giving exact attainment and unboundedness as required by the original question.",
+      "definitions": "Positivity of the natural number and equality after the rational cast express membership in the positive integers.",
+      "dependencies": "The written argument uses the prime examples, prime factorization, and the product formulas for the least common multiple and the group centre.",
+      "hypotheses": "In the right to left direction the only input restriction is that the candidate ratio be a positive integer.",
+      "nonvacuity": "The prime-ratio constructions and multiplicativity under direct products give witnesses for every integer greater than one.",
+      "quantifiers": "For every rational equal to the cast of a strictly positive natural number, this implication asks for a finite centre-free group witness.",
+      "scope_and_credit": "Section Two gives realization in the work of all five authors. Alan and Rachel Camina posed the original Question Four dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the denominator and numerator are positive, including for the trivial group. Thus the possible quotients do not include zero.",
+      "clause": "exclusion",
+      "conclusion": "The left to right implication excludes zero, negative rationals and positive nonintegers by expressing the quotient as a positive integer.",
+      "definitions": "The right side represents a positive integer by a natural number greater than zero and the exact rational cast equality.",
+      "dependencies": "This implication uses the class index identity on page one and the divisibility property of a least common multiple of divisors.",
+      "hypotheses": "Every class size is a positive divisor of the finite order. Their least common multiple is also a positive divisor of the order.",
+      "nonvacuity": "For the trivial group the quotient is one, with the corresponding natural-number witness equal to one.",
+      "quantifiers": "For every rational with an admissible group witness, this implication yields a strictly positive natural number whose rational cast equals that quotient.",
+      "scope_and_credit": "This is the converse needed to give the entire range for Question Four dot Three, and it follows from the class-index definition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a945ca00334ddaa25015c2d6445be302ed63bcc7fedfafbc56e207dce0fca1b5",
+  "repository": "lean4human/L4H-20261211-072706-80E1-CaminaCentreFreeGroupClassSizeLeastCommonMultipleRatios",
+  "reviewer_operation": "site-review-ff_EirtLnjpB1DVPHZi4nynv6zAw6KTxT-XAMl1F7dI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page one defines the finite-group statistic and identifies each class size with a centralizer index. Page two quotes Alan and Rachel Camina’s Question Four dot Three as question c, and reference two on page thirteen gives the original bibliographic record. The frozen manuscript makes precise the original how-large question by specifying the entire range identified on page two and established in Section Two. The finite-carrier and trivial-centre requirements, the enumeration of all class sizes and the exact group-order quotient are preserved. The equivalence covers positivity and divisibility in one direction and realization through prime examples and direct products in the other. The trivial group realizes one, and the adjacent questions impose no conditions on this target.",
+  "source_digest": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6",
+  "target_id": "proposition"
+}
