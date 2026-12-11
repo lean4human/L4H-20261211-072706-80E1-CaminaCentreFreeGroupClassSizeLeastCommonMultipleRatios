@@ -24,6 +24,30 @@
           "value": "确定中心平凡有限群的群阶与共轭类大小的最小公倍数之比的完整取值范围。每个正整数都可以实现，因此该比值没有上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group meets the centre condition and realizes one. Each conjugacy class is nonempty and divides the finite order in size, so the denominator is positive and divides the order.",
+        "correspondence": {
+          "conclusion": "A rational occurs as the exact quotient precisely when it is a positive integer. The right to left implication realizes every positive integer. The left to right implication excludes other rationals.",
+          "correspondence": "The Lean statement quantifies over rational ratios and casts both the order and the class-size least common multiple into the rationals before division. The right-hand side describes positive integers as casts of positive natural numbers.",
+          "definitions": "Page one defines the least common multiple of the set of conjugacy class sizes. Lean takes the cardinality of each conjugacy class by ranging over all group elements. Repetition leaves a least common multiple unchanged.",
+          "hypotheses": "The source restricts to finite groups with trivial centre. A group structure on a finite carrier and equality of its centre to the bottom subgroup express these hypotheses.",
+          "reviewer": "site-review-ff_EirtLnjpB1DVPHZi4nynv6zAw6KTxT-XAMl1F7dI",
+          "scope": "This is the separately numbered historical range question. The two questions about odd order and supersolubility have their own domains. The almost simple conjecture poses a distinct dichotomy.",
+          "source_statement": "Question Four dot Three of the 2012 paper is quoted as question c on page two of Groups of full index revisited. It asks how large the ratio of group order to the least common multiple of conjugacy class sizes can be for a group with trivial centre."
+        },
+        "dependencies": "The frozen statement imports Mathlib. The source provides the class index identity on page one and the prime and direct-product constructions in Section Two.",
+        "domains": "Every rational is a candidate value. Each witness is a finite group with centre equal to the identity subgroup. Finite groups admit equivalent carriers in the small universe.",
+        "evidence": {
+          "audit_sha256": "9675f2eb603bc5afd63749da39341c6e688e0f1c53a43bef242f4abb3cf4fc9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a945ca00334ddaa25015c2d6445be302ed63bcc7fedfafbc56e207dce0fca1b5"
+        },
+        "nonvacuity": "The trivial group is an admissible witness. The examples on pages three and four supply prime ratios, and the direct-product argument realizes the positive integer ratios greater than one.",
+        "preparer": "site-publication-01cb327f0bc6537345c11166fc024b6af094dacf",
+        "reviewer": "site-review-ff_EirtLnjpB1DVPHZi4nynv6zAw6KTxT-XAMl1F7dI",
+        "source_sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6",
+        "target_digest": "44421c0113f21f34faf351e20cbf19ef9a199b6f019531e1a413e3c14d508487"
+      },
       "source": {
         "authors": [
           "Alan R. Camina",
@@ -35,7 +59,7 @@
         "revision": "01cb327f0bc6537345c11166fc024b6af094dacf",
         "sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44421c0113f21f34faf351e20cbf19ef9a199b6f019531e1a413e3c14d508487"
     }
   }
