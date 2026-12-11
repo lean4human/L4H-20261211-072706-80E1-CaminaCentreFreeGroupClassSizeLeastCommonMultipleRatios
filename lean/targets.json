@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072706-80E1-CaminaCentreFreeGroupClassSizeLeastCommonMultipleRatios",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ range over finite groups with trivial centre. For $x\\in G$, write $x^G=\\{gxg^{-1}:g\\in G\\}$ for its conjugacy class, and define\n$$\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}.$$\nHow large can the ratio $\\frac{|G|}{\\operatorname{lc}(G)}$ be? Determine all its possible values.\n\nThe answer established in the revisiting paper is that the set of possible values is exactly $\\mathbb{Z}_{>0}$. Prove that for every rational number $r$, there exists a finite group $G$ with $Z(G)=\\{1\\}$ and $\\frac{|G|}{\\operatorname{lc}(G)}=r$ if and only if $r$ is a positive integer.",
+          "title": "Camina and Camina’s question on the ratio of group order to the least common multiple of conjugacy class sizes in centre-free finite groups",
+          "value": "Determines the entire range of the ratio of group order to the least common multiple of conjugacy class sizes for finite groups with trivial centre. Every positive integer occurs, so the ratio is unbounded."
+        },
+        "zh": {
+          "statement": "令 $G$ 遍历中心平凡的所有有限群。对于 $x\\in G$，以 $x^G=\\{gxg^{-1}:g\\in G\\}$ 表示其共轭类，并定义\n$$\\operatorname{lc}(G)=\\operatorname{lcm}\\{|x^G|:x\\in G\\}.$$\n比值 $\\frac{|G|}{\\operatorname{lc}(G)}$ 能有多大？确定它的全部可能取值。\n\n后续论文证明其取值集合恰为 $\\mathbb{Z}_{>0}$。证明对于每个有理数 $r$，存在有限群 $G$ 满足 $Z(G)=\\{1\\}$ 且 $\\frac{|G|}{\\operatorname{lc}(G)}=r$，当且仅当 $r$ 是正整数。",
+          "title": "Camina 与 Camina 关于中心平凡有限群的群阶与共轭类大小最小公倍数之比的问题",
+          "value": "确定中心平凡有限群的群阶与共轭类大小的最小公倍数之比的完整取值范围。每个正整数都可以实现，因此该比值没有上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alan R. Camina",
+          "Rachel D. Camina"
+        ],
+        "locator": "Question Four dot Three of the 2012 paper, quoted in Section One, page two, Question c of Groups of full index revisited. The notation is defined on page one.",
+        "path": "README.md",
+        "prior_credit": "Alan R. Camina and Rachel D. Camina posed the question in their 2012 work. Alan R. Camina, Rachel D. Camina, Mark L. Lewis, Iris Gilabert and Jack Saunders established the complete answer in their 2026 paper, Section Two, pages three and four, using prime-ratio examples and direct products.",
+        "revision": "01cb327f0bc6537345c11166fc024b6af094dacf",
+        "sha256": "34cf7f023a60c882c97afd6fca1fa170a4d870903a326b01802a97f765f85fd6"
+      },
+      "state": "preparing",
+      "target_digest": "44421c0113f21f34faf351e20cbf19ef9a199b6f019531e1a413e3c14d508487"
+    }
+  }
 }
